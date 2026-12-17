@@ -12,7 +12,7 @@
       --card: #ffffff;
       --text: #1c222d;
       --muted: #606976;
-      --accent: #b85d43; /* Matches the terracotta blazer */
+      --accent: #b85d43;      /* Matches the terracotta blazer */
       --accent-dark: #1d2d44; /* Matches the navy shirt */
       --border: #e6e2dc;
       --shadow: 0 4px 14px rgba(28, 34, 45, 0.06);
@@ -98,7 +98,7 @@
       line-height: 1.42;
     }
 
-    /* Social Icons Row */
+    /* Social Icons Row (Brand-tinted pills) */
     .socials {
       display: flex;
       justify-content: center;
@@ -224,12 +224,12 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 2px;
-      scrollbar-width: none; /* Firefox */
-      -ms-overflow-style: none; /* Edge/IE */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
     .filter-row::-webkit-scrollbar {
-      display: none; /* Chrome/Safari */
+      display: none;
     }
 
     .filter-pill {
@@ -315,11 +315,18 @@
       border-color: var(--accent);
     }
 
+    /* =====================================================================
+       THUMBNAIL SIZE & RATIO (Currently set to 9:16 Exact Reel Mini-Poster)
+       - To switch to a Balanced Vertical (3:4) look instead, change:
+           width: 60px;
+           height: 80px;
+       ===================================================================== */
     .product-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
+      width: 54px;
+      height: 96px;
+      border-radius: 10px;
       object-fit: cover;
+      object-position: center;
       flex-shrink: 0;
       background: #eee9e3;
     }
@@ -457,7 +464,9 @@
         <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">×</button>
       </div>
 
-      <!-- Filter pills are auto-generated alphabetically from your product cards -->
+      <!-- NOTE: You do NOT need to manually add filter buttons here!
+           Filters are automatically generated in ALPHABETICAL order from the
+           data-store="..." attribute on each product card below. -->
       <div id="filterRow" class="filter-row" role="tablist" aria-label="Filter by store"></div>
     </div>
 
@@ -469,9 +478,30 @@
 
       <div class="product-list" id="productList">
 
-        <!-- ========== PRODUCT 1 (COPY & PASTE TO ADD MORE) ========== -->
-        <a class="product-card" data-store="Meesho" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
-          <img class="product-thumb" src="images/product1.jpg" alt="Product 1 name" loading="lazy" />
+        <!-- ===================================================================
+             HOW TO ADD OR REMOVE PRODUCTS:
+             1. TO ADD A PRODUCT: Copy one block from <a class="product-card"...>
+                to </a> and paste it right at the TOP of this list (so your
+                newest Reel's product appears first).
+             2. TO REMOVE A PRODUCT: Delete its block from <a> to </a>.
+             3. TO ADD A NEW STORE FILTER (e.g., Myntra, Nykaa, Ajio):
+                Just change data-store="Myntra" AND the badge text inside
+                <span class="product-badge">Myntra</span>. The filter pill is
+                added automatically in alphabetical order!
+             4. TO SET THE THUMBNAIL (no image upload needed!):
+                - Paste your YouTube Short's video ID into data-yt="VIDEO_ID"
+                  (Example: from https://youtube.com/shorts/AbCdEf12345,
+                  the ID is just AbCdEf12345).
+                - Leave src="" blank when using data-yt.
+                - Clicking the image STILL goes strictly to href="..." (your
+                  affiliate link), NOT to YouTube.
+                - Optional: If a product has no YouTube Short, delete data-yt
+                  and put your uploaded image path in src="images/product.jpg".
+             =================================================================== -->
+
+        <!-- ========== PRODUCT 1 ========== -->
+        <a class="product-card" data-store="Meesho" data-yt="REPLACE_WITH_SHORT_ID_1" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
+          <img class="product-thumb" src="" alt="Product 1 name" loading="lazy" />
           <div class="product-info">
             <span class="product-badge">Meesho</span>
             <div class="product-title">Exact Product Name Goes Here</div>
@@ -482,8 +512,8 @@
         <!-- ========== END PRODUCT 1 ========== -->
 
         <!-- ========== PRODUCT 2 ========== -->
-        <a class="product-card" data-store="Amazon" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
-          <img class="product-thumb" src="images/product2.jpg" alt="Product 2 name" loading="lazy" />
+        <a class="product-card" data-store="Amazon" data-yt="REPLACE_WITH_SHORT_ID_2" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
+          <img class="product-thumb" src="" alt="Product 2 name" loading="lazy" />
           <div class="product-info">
             <span class="product-badge">Amazon</span>
             <div class="product-title">Another Product Name Here</div>
@@ -494,8 +524,8 @@
         <!-- ========== END PRODUCT 2 ========== -->
 
         <!-- ========== PRODUCT 3 ========== -->
-        <a class="product-card" data-store="Flipkart" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
-          <img class="product-thumb" src="images/product3.jpg" alt="Product 3 name" loading="lazy" />
+        <a class="product-card" data-store="Flipkart" data-yt="REPLACE_WITH_SHORT_ID_3" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
+          <img class="product-thumb" src="" alt="Product 3 name" loading="lazy" />
           <div class="product-info">
             <span class="product-badge">Flipkart</span>
             <div class="product-title">Third Product Name Here</div>
@@ -520,6 +550,7 @@
     </footer>
   </div>
 
+  <!-- You don't need to edit anything below this line -->
   <script>
     (function () {
       const cards = Array.from(document.querySelectorAll('.product-card'));
@@ -532,7 +563,21 @@
 
       let activeStore = 'All';
 
-      // 1. Collect unique stores from data-store attributes & sort alphabetically
+      // 1. Auto-load vertical thumbnails from YouTube Short IDs (data-yt="VIDEO_ID")
+      cards.forEach((card) => {
+        const ytId = (card.dataset.yt || '').trim();
+        const img = card.querySelector('.product-thumb');
+        if (ytId && img) {
+          img.src = `https://i.ytimg.com/vi/${ytId}/oar2.jpg`;
+          // Fallback if vertical oar2 cover isn't available yet
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+          };
+        }
+      });
+
+      // 2. Collect unique stores from data-store attributes & sort alphabetically
       const storeCounts = {};
       cards.forEach((card) => {
         const rawStore = (card.dataset.store || '').trim();
@@ -544,7 +589,7 @@
         a.localeCompare(b, undefined, { sensitivity: 'base' })
       );
 
-      // 2. Build filter pills ("All" first, then alphabetical stores)
+      // 3. Build filter pills ("All" first, then alphabetical stores)
       function createPill(label, count) {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -574,7 +619,7 @@
         });
       }
 
-      // 3. Filter logic combining active store pill + instant search
+      // 4. Filter logic combining active store pill + instant search
       function applyFilters() {
         const query = searchInput.value.trim().toLowerCase();
         searchClear.classList.toggle('visible', query.length > 0);
