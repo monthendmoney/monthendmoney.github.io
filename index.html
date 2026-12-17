@@ -145,6 +145,12 @@
       color: #cc0000;
     }
 
+    .social-pill.tg {
+      background: #eef8fc;
+      border-color: #bae6fd;
+      color: #0088cc;
+    }
+
     .social-pill.mail {
       background: #eff6ff;
       border-color: #bfdbfe;
@@ -155,7 +161,7 @@
       filter: brightness(0.96);
     }
 
-    /* Sticky Search + Filter Controls */
+    /* Sticky Search Bar */
     .controls-bar {
       position: sticky;
       top: 0;
@@ -163,13 +169,12 @@
       background: var(--bg-glass);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      padding: 12px 16px 10px;
+      padding: 12px 16px;
       border-bottom: 1px solid rgba(230, 226, 220, 0.75);
     }
 
     .search-wrap {
       position: relative;
-      margin-bottom: 10px;
     }
 
     .search-icon {
@@ -184,7 +189,7 @@
 
     .search-input {
       width: 100%;
-      padding: 9px 34px 9px 36px;
+      padding: 10px 34px 10px 36px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card);
@@ -220,56 +225,6 @@
 
     .search-clear.visible {
       display: flex;
-    }
-
-    /* Horizontal Swipeable Filter Pills */
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .filter-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-pill {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-pill:active {
-      transform: scale(0.96);
-    }
-
-    .filter-pill .count {
-      font-size: 0.72rem;
-      font-weight: 700;
-      opacity: 0.65;
-    }
-
-    .filter-pill.active {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      color: #ffffff;
-    }
-
-    .filter-pill.active .count {
-      opacity: 0.85;
     }
 
     /* Product Links Section */
@@ -441,6 +396,7 @@
         <a class="social-pill ig" href="https://instagram.com/monthendmoney" target="_blank" rel="noopener">Instagram</a>
         <a class="social-pill x" href="https://x.com/_monthendmoney" target="_blank" rel="noopener">X</a>
         <a class="social-pill yt" href="https://www.youtube.com/@monthendmoney" target="_blank" rel="noopener">YouTube</a>
+        <a class="social-pill tg" href="https://t.me/monthendmoney" target="_blank" rel="noopener">Telegram</a>
         <a class="social-pill mail" href="mailto:monthendmoney3031@gmail.com">Collab</a>
       </div>
     </header>
@@ -458,7 +414,6 @@
         />
         <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">×</button>
       </div>
-      <div id="filterRow" class="filter-row" role="tablist" aria-label="Filter by store"></div>
     </div>
 
     <main class="section">
@@ -485,7 +440,6 @@
 
     (function () {
       const productList = document.getElementById('productList');
-      const filterRow = document.getElementById('filterRow');
       const searchInput = document.getElementById('searchInput');
       const searchClear = document.getElementById('searchClear');
       const resultsCount = document.getElementById('resultsCount');
@@ -493,7 +447,6 @@
       const resetBtn = document.getElementById('resetBtn');
 
       let cards = [];
-      let activeStore = 'All';
 
       function parseCSV(text) {
         const rows = [];
@@ -533,17 +486,18 @@
 
       function buildUI(items) {
         productList.innerHTML = '';
-        filterRow.innerHTML = '';
-        const storeCounts = {};
 
         items.forEach((item) => {
           if (!item.title) return;
           const store = item.store || 'Other';
-          storeCounts[store] = (storeCounts[store] || 0) + 1;
 
           const card = document.createElement('a');
           card.className = 'product-card';
-          card.dataset.store = store;
+          card.dataset.search = [store, item.title, item.meta, item.link]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+
           if (item.link) {
             card.href = item.link;
             card.target = '_blank';
@@ -584,76 +538,42 @@
         });
 
         cards = Array.from(productList.querySelectorAll('.product-card'));
-
-        const sortedStores = Object.keys(storeCounts).sort((a, b) =>
-          a.localeCompare(b, undefined, { sensitivity: 'base' })
-        );
-
-        function createPill(label, count) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'filter-pill' + (label === activeStore ? ' active' : '');
-          btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', label === activeStore ? 'true' : 'false');
-          btn.dataset.store = label;
-          btn.innerHTML = `${label} <span class="count">${count}</span>`;
-          btn.addEventListener('click', () => {
-            activeStore = label;
-            updateActivePill();
-            applyFilters();
-          });
-          return btn;
-        }
-
-        filterRow.appendChild(createPill('All', cards.length));
-        sortedStores.forEach((s) => filterRow.appendChild(createPill(s, storeCounts[s])));
-        applyFilters();
+        applySearch();
       }
 
-      function updateActivePill() {
-        filterRow.querySelectorAll('.filter-pill').forEach((pill) => {
-          const isActive = pill.dataset.store === activeStore;
-          pill.classList.toggle('active', isActive);
-          pill.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        });
-      }
-
-      function applyFilters() {
-        const query = searchInput.value.trim().toLowerCase();
-        searchClear.classList.toggle('visible', query.length > 0);
+      function applySearch() {
+        const rawQuery = searchInput.value.trim().toLowerCase();
+        const terms = rawQuery ? rawQuery.split(/\s+/) : [];
+        searchClear.classList.toggle('visible', rawQuery.length > 0);
         let visibleCount = 0;
 
         cards.forEach((card) => {
-          const store = (card.dataset.store || '').trim();
-          const matchesStore = activeStore === 'All' || store.toLowerCase() === activeStore.toLowerCase();
-          const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
-          const show = matchesStore && matchesSearch;
+          const haystack = card.dataset.search || card.textContent.toLowerCase();
+          const show = terms.length === 0 || terms.every((term) => haystack.includes(term));
           card.classList.toggle('hidden', !show);
           if (show) visibleCount++;
         });
 
         const label = visibleCount === 1 ? 'find' : 'finds';
         resultsCount.textContent =
-          activeStore === 'All' && !query
+          terms.length === 0
             ? `All ${visibleCount} ${label}`
-            : `Showing ${visibleCount} ${label}` + (activeStore !== 'All' ? ` from ${activeStore}` : '');
+            : `Showing ${visibleCount} ${label}`;
 
         emptyState.classList.toggle('visible', visibleCount === 0);
       }
 
-      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('input', applySearch);
 
       searchClear.addEventListener('click', () => {
         searchInput.value = '';
         searchInput.focus();
-        applyFilters();
+        applySearch();
       });
 
       resetBtn.addEventListener('click', () => {
-        activeStore = 'All';
         searchInput.value = '';
-        updateActivePill();
-        applyFilters();
+        applySearch();
       });
 
       fetch(SHEET_CSV_URL)
