@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spoiled Duo</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
   <meta name="description" content="we tell you how to spoil yourself with your money — corporate duo, bangalore." />
   <style>
     :root {
@@ -98,7 +102,7 @@
       line-height: 1.42;
     }
 
-    /* Social Icons Row (Brand-tinted pills) */
+    /* Social Icons Row */
     .socials {
       display: flex;
       justify-content: center;
@@ -315,12 +319,6 @@
       border-color: var(--accent);
     }
 
-    /* =====================================================================
-       THUMBNAIL SIZE & RATIO (Currently set to 9:16 Exact Reel Mini-Poster)
-       - To switch to a Balanced Vertical (3:4) look instead, change:
-           width: 60px;
-           height: 80px;
-       ===================================================================== */
     .product-thumb {
       width: 54px;
       height: 96px;
@@ -425,12 +423,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- Banner Image -->
     <div class="banner-wrapper">
       <img src="banner_spoiled_duo.jpg" alt="Spoiled Duo Banner" />
     </div>
 
-    <!-- Profile Header -->
     <header class="profile-header">
       <img class="dp" src="dp_spoiled_duo.jpg" alt="Spoiled Duo Profile Picture" />
       <h1>Spoiled Duo</h1>
@@ -449,7 +445,6 @@
       </div>
     </header>
 
-    <!-- Sticky Search & Alphabetical Store Filter -->
     <div class="controls-bar">
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">⌕</span>
@@ -463,79 +458,15 @@
         />
         <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">×</button>
       </div>
-
-      <!-- NOTE: You do NOT need to manually add filter buttons here!
-           Filters are automatically generated in ALPHABETICAL order from the
-           data-store="..." attribute on each product card below. -->
       <div id="filterRow" class="filter-row" role="tablist" aria-label="Filter by store"></div>
     </div>
 
-    <!-- Product Links -->
     <main class="section">
       <div class="results-meta">
-        <span id="resultsCount">Showing all finds</span>
+        <span id="resultsCount">Loading finds...</span>
       </div>
 
-      <div class="product-list" id="productList">
-
-        <!-- ===================================================================
-             HOW TO ADD OR REMOVE PRODUCTS:
-             1. TO ADD A PRODUCT: Copy one block from <a class="product-card"...>
-                to </a> and paste it right at the TOP of this list (so your
-                newest Reel's product appears first).
-             2. TO REMOVE A PRODUCT: Delete its block from <a> to </a>.
-             3. TO ADD A NEW STORE FILTER (e.g., Myntra, Nykaa, Ajio):
-                Just change data-store="Myntra" AND the badge text inside
-                <span class="product-badge">Myntra</span>. The filter pill is
-                added automatically in alphabetical order!
-             4. TO SET THE THUMBNAIL (no image upload needed!):
-                - Paste your YouTube Short's video ID into data-yt="VIDEO_ID"
-                  (Example: from https://youtube.com/shorts/AbCdEf12345,
-                  the ID is just AbCdEf12345).
-                - Leave src="" blank when using data-yt.
-                - Clicking the image STILL goes strictly to href="..." (your
-                  affiliate link), NOT to YouTube.
-                - Optional: If a product has no YouTube Short, delete data-yt
-                  and put your uploaded image path in src="images/product.jpg".
-             =================================================================== -->
-
-        <!-- ========== PRODUCT 1 ========== -->
-        <a class="product-card" data-store="Meesho" data-yt="REPLACE_WITH_SHORT_ID_1" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
-          <img class="product-thumb" src="" alt="Product 1 name" loading="lazy" />
-          <div class="product-info">
-            <span class="product-badge">Meesho</span>
-            <div class="product-title">Exact Product Name Goes Here</div>
-            <div class="product-meta">₹499 • Short 1-line note</div>
-          </div>
-          <span class="product-arrow">›</span>
-        </a>
-        <!-- ========== END PRODUCT 1 ========== -->
-
-        <!-- ========== PRODUCT 2 ========== -->
-        <a class="product-card" data-store="Amazon" data-yt="REPLACE_WITH_SHORT_ID_2" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
-          <img class="product-thumb" src="" alt="Product 2 name" loading="lazy" />
-          <div class="product-info">
-            <span class="product-badge">Amazon</span>
-            <div class="product-title">Another Product Name Here</div>
-            <div class="product-meta">₹1,299 • Used in our latest reel</div>
-          </div>
-          <span class="product-arrow">›</span>
-        </a>
-        <!-- ========== END PRODUCT 2 ========== -->
-
-        <!-- ========== PRODUCT 3 ========== -->
-        <a class="product-card" data-store="Flipkart" data-yt="REPLACE_WITH_SHORT_ID_3" href="PASTE_YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener nofollow sponsored">
-          <img class="product-thumb" src="" alt="Product 3 name" loading="lazy" />
-          <div class="product-info">
-            <span class="product-badge">Flipkart</span>
-            <div class="product-title">Third Product Name Here</div>
-            <div class="product-meta">₹899 • Worth the hype</div>
-          </div>
-          <span class="product-arrow">›</span>
-        </a>
-        <!-- ========== END PRODUCT 3 ========== -->
-
-      </div>
+      <div class="product-list" id="productList"></div>
 
       <div id="emptyState" class="empty-state">
         <p>No matching products found.</p>
@@ -543,17 +474,17 @@
       </div>
     </main>
 
-    <!-- Affiliate Disclosure Footer -->
     <footer>
       <p><strong>Disclosure:</strong> Some links above are affiliate links. As an affiliate, we may earn a small commission on qualifying purchases at no extra cost to you.</p>
       <p style="margin-top: 6px;">© 2026 Spoiled Duo</p>
     </footer>
   </div>
 
-  <!-- You don't need to edit anything below this line -->
   <script>
+    const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT-ZFG_2XhFtfmyfTJZWgvC5s-on4d59enEp3bqCDkfBoPaBh9rzckpoUVqZObi5RiIjoq4RrcpSqvg/pub?output=csv';
+
     (function () {
-      const cards = Array.from(document.querySelectorAll('.product-card'));
+      const productList = document.getElementById('productList');
       const filterRow = document.getElementById('filterRow');
       const searchInput = document.getElementById('searchInput');
       const searchClear = document.getElementById('searchClear');
@@ -561,55 +492,123 @@
       const emptyState = document.getElementById('emptyState');
       const resetBtn = document.getElementById('resetBtn');
 
+      let cards = [];
       let activeStore = 'All';
 
-      // 1. Auto-load vertical thumbnails from YouTube Short IDs (data-yt="VIDEO_ID")
-      cards.forEach((card) => {
-        const ytId = (card.dataset.yt || '').trim();
-        const img = card.querySelector('.product-thumb');
-        if (ytId && img) {
-          img.src = `https://i.ytimg.com/vi/${ytId}/oar2.jpg`;
-          // Fallback if vertical oar2 cover isn't available yet
-          img.onerror = () => {
-            img.onerror = null;
-            img.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
-          };
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (ch === '"' && inQuotes && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            row.push(cell.trim());
+            cell = '';
+          } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+            if (cell !== '' || row.length > 0) {
+              row.push(cell.trim());
+              rows.push(row);
+              row = [];
+              cell = '';
+            }
+            if (ch === '\r' && next === '\n') i++;
+          } else {
+            cell += ch;
+          }
         }
-      });
-
-      // 2. Collect unique stores from data-store attributes & sort alphabetically
-      const storeCounts = {};
-      cards.forEach((card) => {
-        const rawStore = (card.dataset.store || '').trim();
-        if (!rawStore) return;
-        storeCounts[rawStore] = (storeCounts[rawStore] || 0) + 1;
-      });
-
-      const sortedStores = Object.keys(storeCounts).sort((a, b) =>
-        a.localeCompare(b, undefined, { sensitivity: 'base' })
-      );
-
-      // 3. Build filter pills ("All" first, then alphabetical stores)
-      function createPill(label, count) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'filter-pill' + (label === activeStore ? ' active' : '');
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-selected', label === activeStore ? 'true' : 'false');
-        btn.dataset.store = label;
-        btn.innerHTML = `${label} <span class="count">${count}</span>`;
-        btn.addEventListener('click', () => {
-          activeStore = label;
-          updateActivePill();
-          applyFilters();
-        });
-        return btn;
+        if (cell !== '' || row.length > 0) {
+          row.push(cell.trim());
+          rows.push(row);
+        }
+        return rows;
       }
 
-      filterRow.appendChild(createPill('All', cards.length));
-      sortedStores.forEach((store) => {
-        filterRow.appendChild(createPill(store, storeCounts[store]));
-      });
+      function buildUI(items) {
+        productList.innerHTML = '';
+        filterRow.innerHTML = '';
+        const storeCounts = {};
+
+        items.forEach((item) => {
+          if (!item.title) return;
+          const store = item.store || 'Other';
+          storeCounts[store] = (storeCounts[store] || 0) + 1;
+
+          const card = document.createElement('a');
+          card.className = 'product-card';
+          card.dataset.store = store;
+          if (item.link) {
+            card.href = item.link;
+            card.target = '_blank';
+            card.rel = 'noopener nofollow sponsored';
+          } else {
+            card.href = '#';
+            card.addEventListener('click', (e) => e.preventDefault());
+          }
+
+          const img = document.createElement('img');
+          img.className = 'product-thumb';
+          img.alt = item.title;
+          img.loading = 'lazy';
+          if (item.yt) {
+            img.src = `https://i.ytimg.com/vi/${item.yt}/oar2.jpg`;
+            img.onerror = () => {
+              img.onerror = null;
+              img.src = `https://i.ytimg.com/vi/${item.yt}/hqdefault.jpg`;
+            };
+          }
+
+          const info = document.createElement('div');
+          info.className = 'product-info';
+          info.innerHTML = `
+            <span class="product-badge">${store}</span>
+            <div class="product-title">${item.title}</div>
+            <div class="product-meta">${item.meta || ''}</div>
+          `;
+
+          const arrow = document.createElement('span');
+          arrow.className = 'product-arrow';
+          arrow.textContent = '›';
+
+          card.appendChild(img);
+          card.appendChild(info);
+          card.appendChild(arrow);
+          productList.appendChild(card);
+        });
+
+        cards = Array.from(productList.querySelectorAll('.product-card'));
+
+        const sortedStores = Object.keys(storeCounts).sort((a, b) =>
+          a.localeCompare(b, undefined, { sensitivity: 'base' })
+        );
+
+        function createPill(label, count) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (label === activeStore ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', label === activeStore ? 'true' : 'false');
+          btn.dataset.store = label;
+          btn.innerHTML = `${label} <span class="count">${count}</span>`;
+          btn.addEventListener('click', () => {
+            activeStore = label;
+            updateActivePill();
+            applyFilters();
+          });
+          return btn;
+        }
+
+        filterRow.appendChild(createPill('All', cards.length));
+        sortedStores.forEach((s) => filterRow.appendChild(createPill(s, storeCounts[s])));
+        applyFilters();
+      }
 
       function updateActivePill() {
         filterRow.querySelectorAll('.filter-pill').forEach((pill) => {
@@ -619,20 +618,15 @@
         });
       }
 
-      // 4. Filter logic combining active store pill + instant search
       function applyFilters() {
         const query = searchInput.value.trim().toLowerCase();
         searchClear.classList.toggle('visible', query.length > 0);
-
         let visibleCount = 0;
 
         cards.forEach((card) => {
           const store = (card.dataset.store || '').trim();
-          const matchesStore =
-            activeStore === 'All' || store.toLowerCase() === activeStore.toLowerCase();
-          const text = card.textContent.toLowerCase();
-          const matchesSearch = !query || text.includes(query);
-
+          const matchesStore = activeStore === 'All' || store.toLowerCase() === activeStore.toLowerCase();
+          const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
           const show = matchesStore && matchesSearch;
           card.classList.toggle('hidden', !show);
           if (show) visibleCount++;
@@ -662,7 +656,25 @@
         applyFilters();
       });
 
-      applyFilters();
+      fetch(SHEET_CSV_URL)
+        .then((res) => res.text())
+        .then((csv) => {
+          const rows = parseCSV(csv);
+          if (rows.length < 2) {
+            resultsCount.textContent = 'No finds yet.';
+            return;
+          }
+          const headers = rows[0].map((h) => h.toLowerCase());
+          const items = rows.slice(1).map((r) => {
+            const obj = {};
+            headers.forEach((h, idx) => (obj[h] = r[idx] || ''));
+            return obj;
+          });
+          buildUI(items);
+        })
+        .catch(() => {
+          resultsCount.textContent = 'Could not load finds. Please refresh.';
+        });
     })();
   </script>
 </body>
